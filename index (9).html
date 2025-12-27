@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>CARBON | Copy & Print Center</title>
+<meta name="description" content="مرکز خدمات چاپ CARBON مشهد | Copy & Print Center">
+<meta name="theme-color" content="#00f6ff">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;500;700;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  media="print" onload="this.media='all'">
+
+<style>
+:root{
+  --neon:#00f6ff;
+  --glass:rgba(255,255,255,.08);
+  --muted:#bdbdbd;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Vazirmatn',sans-serif;
+}
+
+/* ===== ORIGINAL BODY (UNCHANGED) ===== */
+html,body{
+  min-height:100dvh;
+  background:
+    radial-gradient(circle at top, #00f6ff22, transparent 60%),
+    linear-gradient(135deg,#040404,#0e0e0e,#161616);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  color:white;
+}
+
+/* Fallback */
+@supports not (height: 100dvh){
+  html,body{min-height:100vh}
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+}
+
+/* ===== Animated Background ===== */
+.bg span{
+  position:fixed;
+  width:2px;
+  height:100vh;
+  background:linear-gradient(transparent,var(--neon),transparent);
+  opacity:.12;
+  animation:rain 9s linear infinite;
+}
+.bg span:nth-child(1){left:12%}
+.bg span:nth-child(2){left:32%;animation-delay:2s}
+.bg span:nth-child(3){left:52%;animation-delay:4s}
+.bg span:nth-child(4){left:72%;animation-delay:1s}
+.bg span:nth-child(5){left:90%;animation-delay:3s}
+
+@keyframes rain{
+  from{transform:translateY(-100%)}
+  to{transform:translateY(100%)}
+}
+
+/* ===== Card ===== */
+.card{
+  width:100%;
+  max-width:440px;
+
+  /* ✅ ONLY FIX — NO EXTRA CHANGE */
+  margin-left:auto;
+  margin-right:auto;
+
+  background:rgba(255,255,255,.07);
+  backdrop-filter:blur(26px) saturate(170%);
+  -webkit-backdrop-filter:blur(26px) saturate(170%);
+  border-radius:38px;
+  padding:34px;
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:
+    0 40px 95px rgba(0,255,255,.35),
+    inset 0 0 35px rgba(0,255,255,.16);
+  animation:enter .9s ease;
+}
+
+@supports not ((backdrop-filter: blur(1px))){
+  .card{background:rgba(20,20,20,.92)}
+}
+
+@keyframes enter{
+  from{opacity:0;transform:translateY(60px) scale(.93)}
+  to{opacity:1;transform:none}
+}
+
+/* ===== Logo ===== */
+.logo{
+  position:relative;
+  width:100%;
+  max-width:270px;
+  height:130px;
+  margin:0 auto 32px;
+  border-radius:26px;
+  background:linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.02));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  box-shadow:
+    0 28px 60px rgba(0,255,255,.35),
+    inset 0 0 22px rgba(255,255,255,.08);
+}
+
+.logo::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:26px;
+  padding:1.5px;
+  background:linear-gradient(120deg,transparent,var(--neon),transparent);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+          mask-composite:exclude;
+  animation:neon 6s linear infinite;
+}
+
+@keyframes neon{to{transform:rotate(360deg)}}
+
+.logo img{
+  width:88%;
+  animation:float 5s ease-in-out infinite;
+  filter:
+    drop-shadow(0 0 10px rgba(0,246,255,.5))
+    drop-shadow(0 0 24px rgba(0,246,255,.3));
+}
+
+@keyframes float{50%{transform:translateY(-6px)}}
+
+/* ===== Text ===== */
+h1{text-align:center;font-size:26px;font-weight:900;margin-bottom:10px}
+.lead{text-align:center;font-size:14.5px;color:var(--muted);margin-bottom:28px}
+
+/* ===== Contacts ===== */
+.contacts{display:flex;flex-direction:column;gap:18px}
+
+.contact{
+  background:var(--glass);
+  border-radius:22px;
+  padding:16px 20px;
+  border:1px solid rgba(255,255,255,.06);
+  box-shadow:0 16px 32px rgba(0,255,255,.18);
+  transition:.35s;
+}
+
+.contact:hover{
+  transform:translateY(-6px) scale(1.04);
+  box-shadow:0 26px 50px rgba(0,255,255,.38);
+}
+
+.contact a{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  text-decoration:none;
+  color:inherit;
+}
+
+.badge{
+  width:54px;
+  height:54px;
+  border-radius:18px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+}
+
+.badge.tel{background:linear-gradient(135deg,#111,#333)}
+.badge.wa{background:linear-gradient(135deg,#25D366,#128C7E)}
+.badge.tg{background:linear-gradient(135deg,#0088cc,#00c6ff)}
+.badge.ita{background:linear-gradient(135deg,#7b1fa2,#9c27b0)}
+
+.small{font-size:12.5px;color:var(--muted)}
+
+/* ===== Channels ===== */
+.channels{display:flex;gap:14px;margin-top:28px}
+
+.channel{
+  flex:1;
+  background:var(--glass);
+  border-radius:20px;
+  padding:14px;
+  border:1px solid rgba(255,255,255,.06);
+  box-shadow:0 14px 34px rgba(0,255,255,.22);
+  transition:.35s;
+}
+
+.channel:hover{
+  transform:translateY(-6px) scale(1.05);
+  box-shadow:0 26px 60px rgba(0,255,255,.45);
+}
+
+.channel a{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+  color:inherit;
+}
+
+.icon{
+  width:48px;
+  height:48px;
+  border-radius:16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:20px;
+}
+
+.icon.tg{background:linear-gradient(135deg,#0088cc,#00c6ff)}
+.icon.ita{background:linear-gradient(135deg,#7b1fa2,#9c27b0)}
+
+/* ===== Location ===== */
+.location{
+  margin-top:34px;
+  padding:28px;
+  border-radius:28px;
+  background:var(--glass);
+  text-align:center;
+  box-shadow:0 26px 60px rgba(0,255,255,.32);
+}
+
+.location i{font-size:40px;color:var(--neon)}
+
+.location a{
+  display:inline-block;
+  margin-top:16px;
+  padding:14px 36px;
+  background:white;
+  color:#000;
+  border-radius:22px;
+  font-weight:900;
+  text-decoration:none;
+  transition:.3s;
+}
+
+.location a:hover{transform:scale(1.08)}
+</style>
+</head>
+
+<body>
+
+<div class="bg">
+  <span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<div class="card">
+
+  <div class="logo">
+    <img loading="lazy"
+      src="https://uploads.onecompiler.io/43uj3aayk/4457kxwse/%D9%84%DA%AF%D9%88-removebg-preview%20(1).png"
+      alt="CARBON">
+  </div>
+
+  <h1>مرکز خدمات چاپ CARBON</h1>
+  <p class="lead">Copy • Print • Scan • Design</p>
+
+  <div class="contacts">
+    <div class="contact">
+      <a href="tel:09358612660">
+        <div class="badge tel"><i class="fas fa-phone"></i></div>
+        <div><div>تماس مستقیم</div><div class="small">09358612660</div></div>
+      </a>
+    </div>
+
+    <div class="contact">
+      <a href="https://wa.me/989358612660" target="_blank">
+        <div class="badge wa"><i class="fab fa-whatsapp"></i></div>
+        <div><div>واتساپ</div><div class="small">09358612660</div></div>
+      </a>
+    </div>
+
+    <div class="contact">
+      <a href="https://t.me/ehsan2660" target="_blank">
+        <div class="badge tg"><i class="fab fa-telegram"></i></div>
+        <div><div>تلگرام</div><div class="small">@ehsan2660</div></div>
+      </a>
+    </div>
+
+    <div class="contact">
+      <a href="https://eita.ir/Ehsan2660" target="_blank">
+        <div class="badge ita"><i class="fas fa-paper-plane"></i></div>
+        <div><div>ایتا</div><div class="small">@Ehsan2660</div></div>
+      </a>
+    </div>
+  </div>
+
+  <div class="channels">
+    <div class="channel">
+      <a href="https://t.me/cofenetcarbon" target="_blank">
+        <div class="icon tg"><i class="fab fa-telegram"></i></div>
+        <div><div>کانال تلگرام</div><div class="small">@cofenetcarbon</div></div>
+      </a>
+    </div>
+
+    <div class="channel">
+      <a href="https://eita.ir/cofenetcarbon" target="_blank">
+        <div class="icon ita"><i class="fas fa-paper-plane"></i></div>
+        <div><div>کانال ایتا</div><div class="small">@cofenetcarbon</div></div>
+      </a>
+    </div>
+  </div>
+
+  <div class="location">
+    <i class="fas fa-map-marker-alt"></i>
+    <div style="font-weight:900;font-size:18px">مشهد — CARBON</div>
+    <div class="small">بلوار پیروزی، پیروزی 16، شهید حق‌شناس</div>
+    <a href="https://nshn.ir/8c_b1dQBPJxT9A" target="_blank">
+      مشاهده روی نقشه
+    </a>
+  </div>
+
+</div>
+
+</body>
+</html>
